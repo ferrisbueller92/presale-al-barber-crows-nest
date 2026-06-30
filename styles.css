@@ -1,0 +1,175 @@
+/* AL BARBER SHOP — styles. Composition: warm terracotta + cream, friendly local feel.
+   Skeleton: split-nav · hero(LEFT-aligned, lighter warm overlay) · pillars(3-col cards) ·
+   gallery(3-col grid) · proof(bark review band) · trust(stat strip) ·
+   visit(bark CTA) · footer(2-col split on desktop).
+   Signature: rust/terracotta accent + warm cream base (vs IPOH's charcoal+brass). */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:86px}
+body{font-family:var(--f-body);font-size:var(--t-body);line-height:1.68;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.08;letter-spacing:.01em}
+.kicker{font-family:var(--f-body);font-size:var(--t-kicker);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rust-deep)}
+.hl{color:var(--rust)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-body);font-weight:600;letter-spacing:.02em;font-size:.95rem;padding:.92rem 1.7rem;border-radius:var(--r-pill);transition:transform var(--dur) var(--ease),background .3s,color .3s,border-color .3s;cursor:pointer;border:2px solid var(--rust)}
+.btn-primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.btn-primary:hover{background:var(--rust-deep);border-color:var(--rust-deep);transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:var(--rust)}
+.btn-ghost:hover{background:var(--rust);color:#fff;transform:translateY(-3px)}
+.btn.big{padding:1.05rem 2rem;font-size:1rem}
+
+/* ─── NAV (split) ─────────────────────────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1rem clamp(1.2rem,4vw,2.5rem);transition:background .4s,box-shadow .4s,padding .4s}
+.nav.scrolled{background:rgba(30,13,5,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06);padding-top:.7rem;padding-bottom:.7rem}
+.nav-side{display:flex;align-items:center;gap:1.6rem;font-weight:600;font-size:.93rem}
+.nav-left{justify-content:flex-start}
+.nav-right{justify-content:flex-end}
+.nav-side a:not(.btn){color:rgba(255,255,255,.85);transition:color .3s}
+.nav-side a:not(.btn):hover{color:var(--amber)}
+.nav .btn{padding:.5rem 1.15rem;font-size:.84rem}
+.wordmark{font-family:var(--f-display);font-weight:900;font-size:1.9rem;font-style:italic;color:#fff;letter-spacing:.06em;text-align:center;white-space:nowrap}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer}
+.nav-drawer{display:none}
+
+/* ─── HERO — full-bleed photo, text LEFT-aligned, LIGHTER warmer overlay ──── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+/* Lighter, warmer gradient — lets more of the photo breathe vs IPOH's heavy dark */
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,rgba(30,13,5,.80) 0%,rgba(30,13,5,.55) 42%,rgba(30,13,5,.14) 100%)}
+.hero .wrap{position:relative;z-index:3;width:100%}
+.hero-inner{max-width:580px;padding:10rem 0 5rem;text-align:left}
+.hero .kicker{display:block;margin-bottom:1.1rem;color:var(--amber);letter-spacing:.20em}
+.hero h1{font-size:var(--t-hero);font-weight:900;letter-spacing:.01em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45);line-height:1.02;font-style:italic}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero .sub{font-size:clamp(1rem,1.4vw,1.18rem);max-width:480px;margin:1.6rem 0 2rem;color:rgba(235,217,198,.92);line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.hero .btn-primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.hero .btn-primary:hover{background:var(--amber);border-color:var(--amber);color:var(--bark)}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.hero .btn-ghost:hover{background:#fff;color:var(--bark);border-color:#fff}
+.hero .rating-row{display:inline-flex;align-items:center;gap:.5rem;font-size:.94rem;color:rgba(235,217,198,.80);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero .rating-row b{color:var(--amber);font-weight:700}
+
+/* ─── SECTIONS + REVEAL ───────────────────────────────────────────────────── */
+.sec{padding:var(--s-7) 0}
+.sec-head{max-width:720px;margin-bottom:var(--s-5)}
+.sec-head h2{font-size:var(--t-h2);margin:.6rem 0}
+.sec-head p{color:var(--ink-soft);font-size:1.08rem;max-width:58ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ─── PILLARS — 3-col warm bark cards ─────────────────────────────────────── */
+.pillars{background:var(--bark)}
+.pillars .sec-head{color:#fff}
+.pillars .sec-head h2{color:#fff}
+.pillars .kicker{color:var(--amber)}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pillar-card{background:var(--bark-3);border:1px solid rgba(193,89,58,.18);border-radius:var(--r-md);padding:2.2rem 1.8rem;transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.pillar-card:hover{border-color:rgba(193,89,58,.55);transform:translateY(-5px)}
+.pillar-no{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(2.8rem,4.5vw,4rem);color:transparent;-webkit-text-stroke:1px rgba(193,89,58,.30);line-height:1;margin-bottom:1rem}
+.pillar-card h3{font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:.75rem;font-style:italic}
+.pillar-card p{color:var(--parchment-s);font-size:.93rem;font-style:italic;line-height:1.65}
+
+/* ─── GALLERY — 3-col photo grid ─────────────────────────────────────────── */
+.gallery{background:var(--cream-2)}
+.gallery .kicker{color:var(--rust-deep)}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:270px;gap:10px}
+.shopgrid figure{position:relative;overflow:hidden;border-radius:var(--r-sm);box-shadow:var(--shadow-card)}
+.shopgrid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.shopgrid figure:hover img{transform:scale(1.06)}
+.shopgrid .sg-feature{grid-column:1;grid-row:1/3}
+
+/* ─── PROOF — bark review band ─────────────────────────────────────────────── */
+.proof{background:var(--bark-2);color:#fff;text-align:center}
+.proof-wrap{padding:var(--s-7) clamp(1.2rem,4vw,2.5rem);max-width:var(--maxw);margin:0 auto}
+.proof .stars{color:var(--amber);font-size:1.5rem;letter-spacing:.3rem;margin-bottom:.9rem}
+.proof blockquote{font-family:var(--f-display);font-weight:700;font-style:italic;font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.22;max-width:860px;margin:0 auto 1rem;color:#fff;letter-spacing:.01em}
+.proof cite{font-style:normal;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-size:.78rem}
+.mini-revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:var(--s-6);text-align:left}
+.mini-rev{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-md);padding:1.5rem 1.4rem}
+.mini-rev p{color:var(--parchment);font-size:.96rem;line-height:1.62;font-style:italic}
+.mini-rev .who{font-family:var(--f-body);font-weight:700;color:var(--rust);margin-top:.9rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;font-style:normal}
+
+/* ─── TRUST — stat strip ───────────────────────────────────────────────────── */
+.trust{background:var(--cream);padding:var(--s-5) 0}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{background:var(--paper);border:1px solid var(--line-light);border-radius:var(--r-md);padding:1.9rem 1.2rem;text-align:center;box-shadow:var(--shadow-card)}
+.stat .n{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:clamp(1.9rem,3.5vw,2.7rem);color:var(--rust);line-height:1}
+.stat .l{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-top:.55rem}
+
+/* ─── VISIT — bark CTA band ───────────────────────────────────────────────── */
+.visit{background:var(--bark)}
+.visit-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.visit .kicker{color:var(--amber)}
+.visit h2{font-size:var(--t-h2);color:#fff;margin:.6rem 0 1rem;font-style:italic}
+.visit-copy p{color:var(--parchment-s);max-width:46ch;font-size:1.05rem}
+.visit-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.visit .btn-primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.visit .btn-primary:hover{background:var(--amber);border-color:var(--amber);color:var(--bark)}
+.visit .btn-ghost{color:#fff;border-color:rgba(255,255,255,.42)}
+.visit .btn-ghost:hover{background:#fff;color:var(--bark);border-color:#fff}
+.visit-info{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);border-radius:var(--r-lg);padding:1.7rem;backdrop-filter:blur(4px)}
+.vi{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.vi:last-child{border-bottom:0}
+.vi .l{font-size:.65rem;text-transform:uppercase;letter-spacing:.18em;color:var(--rust);margin-bottom:.45rem;font-weight:700}
+.vi a{color:#fff;font-weight:500}.vi a:hover{color:var(--amber);text-decoration:underline}
+.hrs{display:flex;justify-content:space-between;font-size:.95rem;color:#fff;padding:.18rem 0}
+.hrs span{color:var(--parchment-s)}
+
+/* ─── FOOTER — 2-col split (distinct from IPOH centered) ─────────────────── */
+footer{background:var(--cream-3);color:var(--ink-soft);padding:var(--s-5) 0 var(--s-4)}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:var(--s-4);border-bottom:1px solid var(--line-light);align-items:start}
+.foot-brand .wordmark{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:2.4rem;color:var(--rust);letter-spacing:.04em;display:block;margin-bottom:.6rem}
+.foot-brand p{font-size:.88rem;color:var(--ink-soft);max-width:36ch;line-height:1.6}
+.foot-contact{display:flex;flex-direction:column;gap:.55rem}
+.foot-contact a{color:var(--ink);font-size:.9rem;font-weight:500;transition:color .3s}
+.foot-contact a:hover{color:var(--rust)}
+.foot-contact-label{font-size:.64rem;text-transform:uppercase;letter-spacing:.18em;color:var(--rust-deep);font-weight:700;margin-top:.8rem}
+.foot-contact-label:first-child{margin-top:0}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding-top:1.1rem;font-size:.76rem;color:var(--ink-soft)}
+.foot-rating{color:var(--rust-deep);font-weight:600}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media(max-width:920px){
+  .mini-revs{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .visit-wrap{grid-template-columns:1fr}
+  .pillar-grid{grid-template-columns:1fr}
+  .shopgrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}
+  .shopgrid .sg-feature{grid-column:1/3;grid-row:auto}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .nav{grid-template-columns:1fr auto;gap:0}
+  .nav-side{display:none}
+  .wordmark{order:-1;text-align:left;font-size:1.5rem;letter-spacing:.04em}
+  .nav-toggle{display:block;z-index:60;justify-self:end}
+  .nav-toggle span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:background .3s}
+  .nav-drawer{display:flex;position:fixed;inset:0 0 0 auto;width:min(80vw,320px);flex-direction:column;justify-content:center;gap:1.6rem;padding:2rem;background:var(--bark);transform:translateX(100%);transition:transform .45s var(--ease);z-index:55}
+  .nav-drawer.open{transform:none}
+  .nav-drawer a:not(.btn){color:#fff;font-size:1.18rem;font-weight:600}
+  .nav-drawer a:not(.btn):hover{color:var(--amber)}
+  .nav-drawer .btn-primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+  .hero-inner{padding:8rem 0 4rem}
+}
+@media(max-width:540px){
+  .shopgrid{grid-auto-rows:52vw}
+  .pillar-grid{gap:1rem}
+  .hero-inner{padding:7rem 0 3rem}
+  .foot-contact{gap:.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+/* Hide Safari/iOS media controls overlay on any future video asset */
+.hero-media video::-webkit-media-controls-start-playback-button,
+.hero-media video::-webkit-media-controls-overlay-play-button,
+.hero-media video::-webkit-media-controls-play-button,
+.hero-media video::-webkit-media-controls-panel,
+.hero-media video::-webkit-media-controls{display:none!important;-webkit-appearance:none}

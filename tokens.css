@@ -1,0 +1,48 @@
+/* AL BARBER SHOP — design tokens. Warm, friendly, local.
+   Palette: terracotta/rust + cream/linen base + bark brown for dark sections.
+   Distinct from prior builds: IPOH=charcoal+brass, Swimaster=aqua/teal, Fencing=earth. */
+:root {
+  /* palette — terracotta + warm cream */
+  --bark:         #1E0D05;   /* very deep warm dark */
+  --bark-2:       #2A1509;   /* section dark alt */
+  --bark-3:       #38200F;   /* card surface on dark */
+  --cream:        #FAF6F0;   /* warm off-white ground */
+  --cream-2:      #F4EDE2;   /* section light alt */
+  --cream-3:      #EBE2D4;   /* slightly deeper warm */
+  --paper:        #FFFFFF;
+  --rust:         #C1593A;   /* warm rust — signature accent */
+  --rust-deep:    #9A3E24;   /* deep rust for kickers on light */
+  --amber:        #E09A45;   /* warm amber highlight */
+  --parchment:    #EBD9C6;   /* warm text on dark */
+  --parchment-s:  #8C7462;   /* muted text on dark */
+  --ink:          #2D1C12;   /* body text on light */
+  --ink-soft:     #7A6558;   /* muted text on light */
+  --line:         rgba(255,255,255,.08);
+  --line-light:   rgba(45,28,18,.10);
+  --line-soft:    rgba(45,28,18,.06);
+
+  /* type — warm serif display + clean body */
+  --f-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:    "Inter", "Helvetica Neue", Arial, sans-serif;
+  --t-hero:  clamp(3.5rem, 9vw, 7rem);
+  --t-h2:    clamp(2rem, 4.5vw, 3.5rem);
+  --t-h3:    clamp(1.2rem, 1.8vw, 1.55rem);
+  --t-body:  1.05rem;
+  --t-kicker:.68rem;
+
+  /* spacing */
+  --s-2:.5rem; --s-3:.85rem; --s-4:1.4rem; --s-5:2.2rem; --s-6:3.4rem; --s-7:clamp(4rem,9vw,7.5rem);
+  --maxw:1180px;
+
+  /* radii — warm, slightly rounder than IPOH */
+  --r-sm:6px; --r-md:12px; --r-lg:20px; --r-pill:999px;
+
+  /* shadows — warm */
+  --shadow-soft: 0 22px 60px -28px rgba(45,28,18,.45);
+  --shadow-card: 0 10px 30px -18px rgba(45,28,18,.30);
+
+  /* motion */
+  --dur:.5s;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
